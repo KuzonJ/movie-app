@@ -2,6 +2,14 @@
 
 CPAN212 Final Project
 
+## Team Members
+
+- Emmanuel Ayodeji
+- Prabhjot Ghuman
+
+This project was developed collaboratively as part of
+the CPAN212 final project.
+
 A movie management application built using Express,
 
 Pug, MongoDB and Mongoose.
