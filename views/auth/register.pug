@@ -1,0 +1,23 @@
+extends ../layout
+
+block content
+  h1 Register
+  form(method='POST', action='/register')
+    label Username
+    input(type='text', name='username', value=form.username)
+    if errors.username
+      p.err= errors.username
+
+    label Email
+    input(type='text', name='email', value=form.email)
+    if errors.email
+      p.err= errors.email
+
+    label Password
+    input(type='password', name='password')
+    if errors.password
+      p.err= errors.password
+
+    button.btn Register
+  p Already have an account? 
+    a(href='/login') Login

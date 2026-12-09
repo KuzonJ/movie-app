@@ -1,0 +1,29 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title MovieApp
+    link(rel='stylesheet', href='/css/style.css')
+  body
+    nav
+      a.logo(href='/movies') MovieApp
+      div.links
+        a(href='/movies') Movies
+        if username
+          a(href='/movies/add') Add Movie
+          span Hi, #{username}
+          form.inline(action='/logout', method='POST')
+            button Logout
+        else
+          a(href='/login') Login
+          a(href='/register') Register
+    main
+      each msg in success
+        p.success= msg
+      each msg in error
+        p.error= msg
+      block content
+    footer
+      p © 2026 MovieApp
+    block scripts

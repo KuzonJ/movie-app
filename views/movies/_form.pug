@@ -1,0 +1,32 @@
+form(method='POST', action=action)
+  label Name
+  input(type='text', name='name', value=form.name)
+  if errors.name
+    p.err= errors.name
+
+  label Description
+  textarea(name='description', rows='4')= form.description
+  if errors.description
+    p.err= errors.description
+
+  label Year
+  input(type='number', name='year', value=form.year)
+  if errors.year
+    p.err= errors.year
+
+  label Genres
+  .genres
+    each g in genreList
+      label.check
+        input(type='checkbox', name='genres', value=g, checked=(form.genres && form.genres.includes(g)))
+        | #{g}
+  if errors.genres
+    p.err= errors.genres
+
+  label Rating (optional, 0-10)
+  input(type='number', name='rating', step='0.1', value=form.rating)
+  if errors.rating
+    p.err= errors.rating
+
+  button.btn= button
+  a.btn.grey(href='/movies') Cancel

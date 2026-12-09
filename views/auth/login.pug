@@ -1,0 +1,14 @@
+extends ../layout
+
+block content
+  h1 Login
+  form(method='POST', action='/login')
+    label Email
+    input(type='text', name='email')
+
+    label Password
+    input(type='password', name='password')
+
+    button.btn Login
+  p No account yet? 
+    a(href='/register') Register

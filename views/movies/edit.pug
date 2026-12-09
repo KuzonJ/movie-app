@@ -1,0 +1,7 @@
+extends ../layout
+
+block content
+  h1 Edit Movie
+  - var action = '/movies/' + movie._id + '/edit'
+  - var button = 'Update Movie'
+  include _form

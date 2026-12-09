@@ -1,0 +1,19 @@
+extends ../layout
+
+block content
+  h1= movie.name
+  p Year: #{movie.year}
+  if movie.rating != null
+    p Rating: #{movie.rating} / 10
+  p Genres: #{movie.genres.join(', ')}
+  p= movie.description
+  p Added by: #{movie.owner ? movie.owner.username : 'unknown'}
+
+  a.btn.grey(href='/movies') Back to Movies
+  if isOwner
+    a.btn(href='/movies/' + movie._id + '/edit') Edit
+    form#deleteForm.inline(action='/movies/' + movie._id + '/delete', method='POST')
+      button.btn.red Delete
+
+block scripts
+  script(src='/js/delete-movie.js')
